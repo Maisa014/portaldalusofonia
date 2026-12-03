@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal da Lusofonia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: próximo e direto, como uma conversa entre estudantes
+   IDEA: a voz como onda sonora - cada sotaque tem a sua forma
+   PICTURE: barras de som com os nomes de vários sotaques
+   COLOUR and TYPE: framboesa, tinta escura e rosa-claro; Outfit + Source Sans 3
+   LAYOUT: menu no topo com seis secções, como no projeto do curso */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15141c);--ink:light-dark(#1f2236,#ecebf2);--soft:light-dark(#fdf0f4,#221f2b);--main:light-dark(#c42a5e,#f06c97);--deep:#1f2236;--line:light-dark(#efd9e1,#352f40);--muted:light-dark(#5d5f73,#b4b2c2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Sans 3",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,nav,.btn,summary{font-family:Outfit,Arial,sans-serif}
+a{color:var(--main)}
+/* menu */
+nav{position:sticky;top:0;z-index:5;background:var(--deep);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:10px max(4vw,16px)}
+nav .marca{color:#fff;font-weight:700;margin-right:auto;text-decoration:none;font-size:18px}
+nav .marca span{color:#f48fb1}
+nav a:not(.marca){color:#e4e4ee;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:15px}
+nav a:not(.marca):hover,nav a:not(.marca):focus-visible{background:#ffffff1f;color:#fff;outline:none}
+/* topo */
+header{background:var(--main);color:#fff;padding:56px max(4vw,16px) 0;overflow:hidden}
+.topo{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end}
+.topo .txt{padding-bottom:56px}
+.eti{display:inline-block;background:#ffffff26;padding:4px 12px;border-radius:999px;font-size:14px;margin-bottom:14px}
+header h1{margin:0;font-size:clamp(36px,5.5vw,56px);line-height:1.05;text-wrap:balance}
+header p{font-size:19px;max-width:44ch;margin:16px 0 0}
+.botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;background:#fff;color:#c42a5e;text-decoration:none;font-weight:700;transition:transform .15s}
+.btn.sec{background:transparent;color:#fff;border:2px solid #ffffffaa}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:3px solid #ffffff66}
+.onda{display:flex;align-items:flex-end;gap:8px;height:300px}
+.onda div{flex:1;background:#fff;border-radius:8px 8px 0 0;position:relative;transform-origin:bottom;animation:sobe 2.4s ease-in-out infinite alternate}
+.onda div:nth-child(even){background:#f8c3d4}
+.onda span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font:600 14px Outfit,sans-serif;color:#1f2236}
+.onda div:nth-child(1){height:55%}.onda div:nth-child(2){height:85%;animation-delay:.3s}.onda div:nth-child(3){height:65%;animation-delay:.6s}.onda div:nth-child(4){height:95%;animation-delay:.2s}.onda div:nth-child(5){height:70%;animation-delay:.5s}.onda div:nth-child(6){height:80%;animation-delay:.1s}
+@keyframes sobe{from{transform:scaleY(.82)}to{transform:scaleY(1)}}
+/* secções */
+main{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,3.5vw,36px);line-height:1.1;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 24px;font-size:18px}
+h3{font-size:20px;margin:28px 0 8px;color:var(--main)}
+.ref{font-size:15px;color:var(--muted);background:var(--soft);padding:10px 14px;border-radius:10px;overflow-wrap:anywhere}
+.grelha{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.cartao{background:var(--soft);border-radius:14px;padding:18px 20px}
+.cartao h3{margin-top:0}
+.cartao p{margin:6px 0 0}
+blockquote{margin:24px 0;padding:22px 26px;background:var(--deep);color:#fff;border-radius:16px;font:500 clamp(19px,2.2vw,23px)/1.4 Outfit,sans-serif}
+blockquote cite{display:block;margin-top:10px;font:italic 15px "Source Sans 3",sans-serif;color:#f8c3d4}
+/* glossário com details */
+.gloss{display:grid;gap:10px}
+details{background:var(--soft);border-radius:12px;border:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:700;font-size:19px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--main);line-height:1}
+details[open] summary::after{content:"−"}
+summary:focus-visible{outline:3px solid var(--main);border-radius:12px}
+details .corpo{padding:0 20px 18px}
+details .corpo p{margin:8px 0}
+.etq{font:600 13px Outfit,sans-serif;color:var(--main);display:block;margin-top:12px}
+.fonte{font-size:14px;color:var(--muted)}
+/* tabela Cornell */
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--deep);color:#fff;font-family:Outfit,sans-serif;font-weight:500}
+td:first-child{font-weight:600;width:32%;color:var(--main)}
+.resumo{border:2px solid var(--main);border-radius:14px;padding:16px 20px;margin-top:20px}
+.chaves{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.chaves li{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:15px}
+/* recensão */
+.livro{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start}
+.capa{aspect-ratio:2/3;border-radius:6px 14px 14px 6px;background:var(--deep);color:#fff;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:8px 8px 0 var(--main)}
+.capa b{font:700 24px/1.1 Outfit,sans-serif}
+.capa small{color:#f8c3d4}
+.pros{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.pros div{border-radius:14px;padding:16px 18px;background:var(--soft)}
+.pros h4{margin:0 0 6px;font-family:Outfit,sans-serif}
+/* entrevista */
+.entrevistado{display:flex;gap:18px;align-items:center;background:var(--soft);border-radius:16px;padding:18px 20px}
+.av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--main);color:#fff;display:grid;place-items:center;font:700 22px Outfit,sans-serif}
+.qa{margin:24px 0 0}
+.qa dt{font:600 18px Outfit,sans-serif;color:var(--main);margin-top:22px}
+.qa dd{margin:6px 0 0}
+/* equipa */
+.perfil{display:flex;gap:16px;align-items:flex-start}
+.perfil .av{width:56px;height:56px;font-size:19px}
+.linguas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.linguas span{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+footer{background:var(--deep);color:#e4e4ee;text-align:center;padding:28px 16px;font-size:15px}
+.subir{position:fixed;right:18px;bottom:18px;width:50px;height:50px;border-radius:12px;background:var(--deep);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:22px;box-shadow:0 6px 16px #0003;z-index:6}
+@media(max-width:760px){.topo{grid-template-columns:minmax(0,1fr)}.topo .txt{padding-bottom:0}.onda{height:200px}.livro{grid-template-columns:minmax(0,1fr)}.capa{max-width:180px}nav .marca{width:100%}}
+@media(max-width:600px){table{font-size:15px}.cornell tr{display:grid}.cornell td:first-child{width:auto;border-bottom:0;padding-bottom:0}.cornell thead{display:none}}
+@media(prefers-reduced-motion:reduce){.onda div{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ferr{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.ferr input{flex:1 1 260px;font:inherit;font-size:16px;min-height:48px;padding:0 16px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ferr input:focus{outline:none;border-color:var(--main)}
+.ferr button,.quiz button{font:600 15px Outfit,sans-serif;min-height:48px;padding:0 18px;border-radius:10px;border:2px solid var(--main);background:var(--bg);color:var(--main);cursor:pointer}
+.ferr button:hover,.quiz button:hover,.ferr button:focus-visible,.quiz button:focus-visible{background:var(--main);color:#fff;outline:none}
+mark{background:#f8c3d4;color:#1f2236;border-radius:3px}
+.progresso{position:fixed;top:0;left:0;height:4px;width:0;background:var(--main);z-index:10}
+nav a.ativo{background:#ffffff26;color:#fff}
+.quiz{display:grid;gap:14px}
+.pergunta{background:var(--soft);border-radius:14px;padding:18px 20px}
+.pergunta p{margin:0 0 12px;font-size:18px}
+.pergunta .ops{display:flex;flex-wrap:wrap;gap:8px}
+.pergunta button[disabled]{cursor:default;opacity:.55}
+.pergunta button.certo{background:#1f7a4d;border-color:#1f7a4d;color:#fff;opacity:1}
+.pergunta button.errado{background:#9b1c3a;border-color:#9b1c3a;color:#fff;opacity:1}
+.expl{margin:12px 0 0;font-size:16px}
+.pontos{font:700 20px Outfit,sans-serif;color:var(--main)}
+article{padding:32px 0 8px;border-top:1px dashed var(--line);margin-top:28px}
+.t{font-size:26px;color:var(--ink);margin:0 0 6px}
+.indice{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.indice a{text-decoration:none;font:600 15px Outfit,sans-serif;padding:8px 16px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--main)}
+.indice a:hover,.indice a:focus-visible{background:var(--main);color:#fff;outline:none}
+.nav-cartoes a{text-decoration:none;color:var(--ink);border:2px solid transparent}
+.nav-cartoes a:hover,.nav-cartoes a:focus-visible{border-color:var(--main);outline:none}
+.nav-cartoes b{font:700 18px Outfit,sans-serif;color:var(--main)}
+#nos{margin-top:8px}
+.vazio{border:2px dashed var(--line);background:transparent}
+.comp td:first-child{width:auto}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filtros button{font:600 15px Outfit,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--main);background:var(--bg);color:var(--main);cursor:pointer}
+.filtros button.on{background:var(--main);color:#fff}
+.paises{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pais{background:var(--soft);border-radius:14px;padding:16px 18px}
+.pais[hidden]{display:none}
+.pais b{font:700 18px Outfit,sans-serif;display:block}
+.pais small{color:var(--main);font-weight:600}
+.pais p{margin:6px 0 0;font-size:15px}
+.bib{padding-left:0;list-style:none;display:grid;gap:10px}
+.bib li{padding-left:24px;text-indent:-24px;font-size:15px}
+@media(max-width:600px){.comp{font-size:14px}.comp th,.comp td{padding:8px}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="marca" href="#topo">Portal da <span>Lusofonia</span></a>
+  <a href="#apresentacao">Apresentação</a>
+  <a href="#blog">Blog</a>
+  <a href="#multimedia">Multimédia</a>
+  <a href="#recursos">Recursos</a>
+  <a href="#mapa">Mapa da Lusofonia</a>
+  <a href="#bibliografia">Bibliografia</a>
+</nav>
+
+<header id="topo">
+  <div class="topo">
+    <div class="txt">
+      <span class="eti">Língua e produção social da diferença</span>
+      <h1>Todos temos sotaque. Nenhum é inferior.</h1>
+      <p>Um portal sobre sotaques, preconceito linguístico e estigma, e sobre a forma como a nossa maneira de falar conta a história de quem somos.</p>
+      <div class="botoes">
+        <a class="btn" href="#blog">Ler o blog</a>
+        <a class="btn sec" href="#mapa">Ver o mapa</a>
+      </div>
+    </div>
+    <div class="onda" aria-label="Barras de som com nomes de sotaques do português">
+      <div><span>Minho</span></div>
+      <div><span>Alentejo</span></div>
+      <div><span>Açores</span></div>
+      <div><span>Brasil</span></div>
+      <div><span>Cabo Verde</span></div>
+      <div><span>Angola</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="apresentacao">
+  <h2>Bem-vindos ao portal</h2>
+  <p class="sub">A forma como falamos faz parte da nossa história, mas por vezes é alvo de preconceito e discriminação.</p>
+  <p>Este portal convida a explorar a diversidade linguística, a cultura e a identidade. Aqui falamos das diferentes formas do português e de como a sociedade as valoriza ou desvaloriza. Dirige-se a estudantes, docentes, famílias e a todas as pessoas interessadas na língua portuguesa.</p>
+  <h3>Objetivos</h3>
+  <div class="grelha">
+    <div class="cartao"><h3>Conhecer</h3><p>Os conceitos de língua, cultura e identidade.</p></div>
+    <div class="cartao"><h3>Explorar</h3><p>A diversidade de sotaques e variedades do português.</p></div>
+    <div class="cartao"><h3>Entender</h3><p>Como surgem o preconceito linguístico e o estigma.</p></div>
+    <div class="cartao"><h3>Respeitar</h3><p>Combater estereótipos e atitudes discriminatórias.</p></div>
+  </div>
+  <h3>Temas tratados</h3>
+  <ul class="chaves"><li>diversidade linguística</li><li>sotaques</li><li>variedades do português</li><li>identidade linguística</li><li>preconceito linguístico</li><li>estigma</li><li>língua e sociedade</li></ul>
+  <h3>Como navegar no portal</h3>
+  <div class="grelha nav-cartoes">
+    <a class="cartao" href="#blog"><b>Blog</b><p>Glossário, notas, paráfrase, recensão e entrevista.</p></a>
+    <a class="cartao" href="#multimedia"><b>Multimédia</b><p>Vídeos e podcasts com diferentes formas de falar.</p></a>
+    <a class="cartao" href="#recursos"><b>Recursos</b><p>Ficha de leitura, quadro comparativo e um teste.</p></a>
+    <a class="cartao" href="#mapa"><b>Mapa da Lusofonia</b><p>Os países onde se fala português.</p></a>
+    <a class="cartao" href="#bibliografia"><b>Bibliografia</b><p>Todas as fontes que usámos.</p></a>
+  </div>
+  <h3>Contexto académico</h3>
+  <p>Projeto da unidade curricular de Língua Portuguesa, Cultura e Identidade, da Licenciatura em Educação Básica do IPLUSO, no ano letivo de 2026/2027.</p>
+<div id="nos">
+  <h3>Sobre nós</h3>
+  <p class="sub">Estudantes da Licenciatura em Educação Básica no IPLUSO, 2026/2027.</p>
+  <div class="grelha">
+    <div class="cartao perfil"><span class="av">CD</span><div><b>Catarina Dias, 20 anos</b><p>A minha língua materna é o português de Portugal. Convivo com o francês porque tenho muita família em França.</p><div class="linguas"><span>português</span><span>francês</span></div></div></div>
+    <div class="cartao perfil"><span class="av">MG</span><div><b>Maísa Gomes, 19 anos</b><p>A minha língua materna é o português. Aperfeiçoei o inglês na escola e com filmes, e compreendo espanhol graças ao Erasmus em Barcelona.</p><div class="linguas"><span>português</span><span>inglês</span><span>espanhol</span></div></div></div>
+  </div>
+</div>
+</section>
+
+<section id="blog">
+  <h2>Blog</h2>
+  <p class="sub">Os nossos trabalhos de escrita. Escolhe um texto.</p>
+  <div class="indice"><a href="#glossario">Glossário</a><a href="#cornell">Notas de Cornell</a><a href="#parafrase">Paráfrase</a><a href="#recensao">Recensão crítica</a><a href="#entrevista">Entrevista</a></div>
+<article id="glossario">
+  <h3 class="t">Glossário</h3>
+  <p class="sub">Oito conceitos para falar de língua e diferença. Clica num termo para o abrir.</p>
+  <div class="ferr">
+    <label for="procura" class="sr">Procurar no glossário</label>
+    <input id="procura" type="search" placeholder="Procurar um termo, por exemplo «sotaque»" autocomplete="off">
+    <button type="button" id="abrirTodos">Abrir todos</button>
+  </div>
+  <p id="semResultados" class="fonte" hidden>Nenhum termo encontrado.</p>
+  <div class="gloss">
+    <details open><summary>Cultura</summary><div class="corpo">
+      <p>Conjunto de valores, conhecimentos, formas de expressão e práticas partilhados por uma sociedade. Influencia a forma como as pessoas pensam, vivem e se relacionam.</p>
+      <span class="etq">Exemplo</span><p>Expressões como «fixe» ou «pá» fazem parte de formas de comunicação associadas a contextos culturais e sociais.</p>
+      <span class="etq">Não confundir com</span><p>Identidade: a cultura reúne referências partilhadas; a identidade é a forma como alguém se reconhece e é reconhecido.</p>
+      <p class="fonte">Fontes: Cuche (1999); UNESCO (2001)</p></div></details>
+    <details><summary>Estereótipo</summary><div class="corpo">
+      <p>Ideia simplificada e generalizada sobre as características de uma pessoa ou grupo, repetida como se fosse verdade, mesmo sem corresponder à realidade.</p>
+      <span class="etq">Exemplo</span><p>Achar que uma pessoa com sotaque do Norte é necessariamente rude.</p>
+      <span class="etq">Não confundir com</span><p>Preconceito linguístico, que é um julgamento negativo sobre a forma de falar.</p>
+      <p class="fonte">Fontes: Baccega (1998); Craft et al. (2020)</p></div></details>
+    <details><summary>Fala</summary><div class="corpo">
+      <p>Uso concreto e individual de uma língua numa situação de comunicação, influenciado pelo contexto, pelas experiências e pelo grupo social.</p>
+      <span class="etq">Exemplo</span><p>Duas pessoas usam a mesma língua com diferenças de pronúncia, ritmo e entoação.</p>
+      <span class="etq">Não confundir com</span><p>Língua, o sistema de regras partilhado por um grupo.</p>
+      <p class="fonte">Fontes: Saussure (1916/2012); Lyons (1981)</p></div></details>
+    <details><summary>Identidade</summary><div class="corpo">
+      <p>Forma como uma pessoa ou grupo se reconhece e é reconhecido. Constrói-se através das experiências, da cultura e da língua, e pode mudar ao longo da vida.</p>
+      <span class="etq">Exemplo</span><p>Uma pessoa açoriana pode ver o seu sotaque como parte da sua identidade regional.</p>
+      <span class="etq">Não confundir com</span><p>Cultura, que corresponde a valores e práticas partilhados por um grupo.</p>
+      <p class="fonte">Fontes: Hall &amp; du Gay (1996); Valadares &amp; dos Santos (2019)</p></div></details>
+    <details><summary>Língua</summary><div class="corpo">
+      <p>Sistema organizado de signos e regras partilhado por uma comunidade, que varia com fatores geográficos, sociais e históricos.</p>
+      <span class="etq">Exemplo</span><p>O português de Portugal, do Brasil, de Angola e de Moçambique tem diferenças de pronúncia, vocabulário e gramática.</p>
+      <span class="etq">Não confundir com</span><p>Linguagem, a capacidade mais ampla de comunicar.</p>
+      <p class="fonte">Fontes: Saussure (1916/2012); Correia (2023)</p></div></details>
+    <details><summary>Linguagem</summary><div class="corpo">
+      <p>Capacidade humana de produzir e interpretar significados através da fala, da escrita, de gestos, expressões, imagens e sons.</p>
+      <span class="etq">Exemplo</span><p>Dizer «está tudo bem» com um tom irónico e uma expressão que mostra o contrário.</p>
+      <span class="etq">Não confundir com</span><p>Língua, um sistema partilhado por uma comunidade, como o português.</p>
+      <p class="fonte">Fontes: Lyons (1981); UNESCO (2006)</p></div></details>
+    <details><summary>Preconceito linguístico</summary><div class="corpo">
+      <p>Julgar negativamente alguém pela forma como fala: sotaque, vocabulário ou variedade. Aparece em piadas, correções humilhantes ou na ideia de que só há uma maneira certa de falar.</p>
+      <span class="etq">Exemplo</span><p>Rir-se de um aluno por usar expressões do português do Brasil ou por ter sotaque alentejano.</p>
+      <span class="etq">Não confundir com</span><p>Estereótipo, uma ideia generalizada sobre um grupo.</p>
+      <p class="fonte">Fontes: Marques &amp; Baronas (2015); O’Neill &amp; Massini-Cagliari (2021)</p></div></details>
+    <details><summary>Variedade linguística</summary><div class="corpo">
+      <p>Forma de usar uma língua com características próprias de pronúncia, palavras ou gramática, ligadas à região, ao grupo social, à idade ou à situação.</p>
+      <span class="etq">Exemplo</span><p>O português da Madeira tem características próprias, tal como o do Brasil.</p>
+      <span class="etq">Não confundir com</span><p>Fala, a realização individual da língua.</p>
+      <p class="fonte">Fontes: Brandão &amp; Vieira (2021); Alves &amp; Pereira (2025)</p></div></details>
+  </div>
+</article>
+<article id="cornell">
+  <h3 class="t">Notas de Cornell</h3>
+  <p class="sub">O sotaque e a língua como espaço da colonialidade.</p>
+  <p class="ref">Lazcano, C. (2024). Falas com sotaque, falas migrantes: A língua como espaço da colonialidade. <i>REMHU: Revista Interdisciplinar da Mobilidade Humana, 32</i>, e321959.</p>
+  <table class="cornell">
+    <thead><tr><th>Perguntas</th><th>Anotações</th></tr></thead>
+    <tr><td>Qual é a pergunta central?</td><td>Como o sotaque associado à migração provoca estranheza e contribui para a exclusão.</td></tr>
+    <tr><td>Qual é a tese?</td><td>A norma dominante e a rejeição de sotaques podem excluir migrantes e reforçar desigualdades.</td></tr>
+    <tr><td>Como foi feito o estudo?</td><td>Autoetnografia: a autora analisa a sua própria experiência de migrante no Brasil.</td></tr>
+    <tr><td>Como o sotaque marca a diferença?</td><td>Todos temos sotaque, mas ele pode fazer alguém ser visto como «de fora».</td></tr>
+    <tr><td>O que é colonialidade?</td><td>A persistência de relações de poder coloniais, como a valorização de uma norma dominante.</td></tr>
+    <tr><td>O que é ortopedia linguística?</td><td>A pressão para corrigir a pronúncia de alguém e apagar o seu sotaque e identidade.</td></tr>
+    <tr><td>Que efeitos tem?</td><td>Insegurança, sentimento de não pertença e exclusão social.</td></tr>
+    <tr><td>Que alternativa propõe?</td><td>A interculturalidade: respeitar e valorizar línguas, sotaques e culturas.</td></tr>
+  </table>
+  <div class="resumo"><b>Resumo.</b> A partir da sua experiência como migrante, Lazcano mostra como o sotaque pode marcar alguém como «de fora». Exigir que se fale segundo uma norma dominante pode desvalorizar identidades. A alternativa é a interculturalidade.</div>
+  <ul class="chaves"><li>sotaque</li><li>identidade migrante</li><li>preconceito linguístico</li><li>estigma</li><li>colonialidade</li><li>ortopedia linguística</li><li>pertença</li><li>interculturalidade</li></ul>
+</article>
+<article id="parafrase">
+  <h3 class="t">Paráfrase</h3>
+  <p class="sub">A secção de Lazcano (2024) sobre pertença, violência simbólica e interculturalidade.</p>
+  <p>Segundo Lazcano (2024), quando um sotaque diferente causa estranheza, ou quando se deseja que a pessoa aprenda a «falar bem» e abandone o sotaque que revela a sua origem, continuam a existir formas de violência. A pessoa migrante fica retida, não fisicamente, mas no plano emocional, num padrão que procura apagar a sua identidade.</p>
+  <p>Com base em bell hooks, a autora liga o sentimento de não pertença à discriminação por raça, classe, género ou xenofobia. Por isso, é importante criar espaços onde as pessoas possam pertencer sem terem de ser todas iguais.</p>
+  <p>A autora chama <b>ortopedia linguística</b> à imposição de moldar a pronúncia do migrante a um padrão, para o uniformizar e não para comunicar melhor. Como resistência, propõe a <b>interculturalidade</b> de Walsh: um projeto que valoriza a diferença e procura transformar as estruturas que excluem.</p>
+  <details><summary>Versão para as famílias</summary><div class="corpo">
+    <p>Quando alguém se muda para outro país e fala com sotaque, às vezes ouve que deve «falar bem». Isso pode fazer a pessoa sentir que não pertence ao lugar onde vive. A autora diz que todos devemos poder pertencer sem sermos iguais, e que respeitar as diferentes formas de falar é a melhor forma de viver em conjunto.</p></div></details>
+  <details><summary>Mecanismos de paráfrase usados</summary><div class="corpo">
+    <p><b>Sinónimos:</b> «estranhamento» → «estranheza»; «consertar» → «corrigir».</p>
+    <p><b>Adaptação ao português europeu:</b> «gênero» → «género»; «cotidiano» → «quotidiano».</p>
+    <p><b>Mudanças de estrutura:</b> «a compulsoriedade pelo domínio da língua» → «a obrigatoriedade de dominar a língua».</p>
+    <p><b>Termos técnicos mantidos:</b> colonialidade, ortopedia linguística, violência simbólica, interculturalidade.</p></div></details>
+</article>
+<article id="recensao">
+  <h3 class="t">Recensão crítica</h3>
+  <p class="sub">A infância, a memória e a identidade cultural angolana.</p>
+  <div class="livro">
+    <div class="capa" aria-hidden="true"><b>Os da minha rua</b><small>Ondjaki · 2007</small></div>
+    <div>
+      <p class="ref">Ondjaki. (2007). <i>Os da minha rua</i>. Editorial Caminho.</p>
+      <p>Ondjaki nasceu em Luanda, em 1977. <i>Os da minha rua</i> é uma antologia de contos inspirados na sua infância na Luanda dos anos 80. Pelos olhos de uma criança, recordamos a casa, a rua e a escola, a avó Agnette, os professores cubanos e os amigos, num retrato da sociedade angolana com humor, afeto e nostalgia.</p>
+      <div class="pros">
+        <div><h4>Pontos fortes</h4>Mostra a sociedade angolana sem estereótipos e valoriza o português de Angola como variedade legítima, não como erro.</div>
+        <div><h4>Limitações</h4>Os contos independentes podem cansar quem prefere uma narrativa contínua, e o contexto histórico nem sempre é aprofundado.</div>
+      </div>
+      <p>Recomendamos a obra a estudantes de Educação e a quem queira conhecer Angola através de histórias humanas e próximas.</p>
+    </div>
+  </div>
+</article>
+<article id="entrevista">
+  <h3 class="t">Entrevista</h3>
+  <p class="sub">Crescer com duas línguas e duas culturas é uma riqueza.</p>
+  <div class="entrevistado"><span class="av">JR</span><div><b>João Rodrigues, 20 anos</b><br>Estudante de Saúde Ambiental. Fala português na universidade e no trabalho e crioulo cabo-verdiano em casa, com a mãe.</div></div>
+  <dl class="qa">
+    <dt>Como escolhe que língua usar?</dt>
+    <dd>De forma natural, conforme a pessoa e o ambiente. Com a minha mãe uso o crioulo; na universidade e no trabalho, o português.</dd>
+    <dt>Que significado tem o crioulo para si?</dt>
+    <dd>É uma ligação às minhas raízes, à minha cultura e à minha família. Há expressões em crioulo que não têm o mesmo significado em português.</dd>
+    <dt>Que efeito podem ter os comentários sobre a forma de falar?</dt>
+    <dd>Uma vez, usei uma expressão diferente e disseram-me que devia falar «normalmente». Mesmo a brincar, isso pode deixar alguém desconfortável e fazê-lo pensar duas vezes antes de falar.</dd>
+    <dt>Porque é que algumas formas de falar são vistas como mais corretas?</dt>
+    <dd>Tem a ver com a sociedade, a educação e os estereótipos. Mas ter sotaque ou falar outra língua não define a inteligência de ninguém.</dd>
+    <dt>O que poderia fazer a universidade?</dt>
+    <dd>Uma sessão aberta em que alunos de várias culturas partilhassem palavras das suas línguas, seguida de uma conversa sobre sotaques e preconceito.</dd>
+  </dl>
+  <blockquote>«Ambas as línguas fazem parte de quem sou e da forma como vejo o mundo.»<cite>João Rodrigues</cite></blockquote>
+  <p class="fonte">Entrevista de Maísa Gomes e Catarina Dias, realizada por escrito a 17 de novembro de 2026. Versão aprovada pelo entrevistado.</p>
+</article>
+</section>
+
+<section id="multimedia">
+  <h2>Multimédia</h2>
+  <p class="sub">Vídeos e podcasts com diferentes formas de falar português.</p>
+  <div class="grelha">
+    <div class="cartao vazio"><h3>Podcast</h3><p>Uma conversa sobre sotaques e identidade.</p><p class="fonte">Em preparação.</p></div>
+    <div class="cartao vazio"><h3>Vídeo</h3><p>Testemunhos de falantes de vários países lusófonos.</p><p class="fonte">Em preparação.</p></div>
+  </div>
+</section>
+
+<section id="recursos">
+  <h2>Recursos</h2>
+  <p class="sub">Materiais de leitura e para pensar sobre o tema.</p>
+  <div class="indice"><a href="#ficha">Ficha de leitura</a><a href="#quadro">Quadro comparativo</a><a href="#testa">Testa-te</a></div>
+<article id="ficha">
+  <h3 class="t">Ficha de leitura</h3>
+  <p class="sub">Os brasileiros em Portugal: a mesma língua, nem sempre a mesma aceitação.</p>
+  <p class="ref">Ribeiro, J. C., Anjos Neto, J. D. dos, &amp; Silva, L. A. da C. (2021). A educação no encontro das diferenças: Os brasileiros em Portugal. <i>Revista Interinstitucional Artes de Educar, 7</i>(2), 1062–1078.</p>
+  <h3>Ideia principal</h3>
+  <p>As diferenças entre o português europeu e o brasileiro podem ser usadas como motivo de discriminação dos imigrantes brasileiros em Portugal, dificultando a sua integração social e profissional. Por isso, é fundamental valorizar a diversidade linguística e criar políticas educativas que promovam o respeito.</p>
+  <h3>Ideias secundárias</h3>
+  <ul>
+    <li>Partilhar a mesma língua não garante uma integração fácil: há diferenças de vocabulário, pronúncia e expressão;</li>
+    <li>O preconceito aparece em comentários, imitações, correções constantes e desvalorização;</li>
+    <li>Alguns imigrantes mudam a forma de falar para serem mais aceites;</li>
+    <li>A discriminação afeta também o emprego e a escola;</li>
+    <li>A educação deve valorizar todas as variedades do português.</li>
+  </ul>
+  <h3>Metodologia</h3>
+  <p>O artigo retoma uma investigação qualitativa de Ribeiro (2018) no distrito do Porto: observação em sete locais, 21 entrevistas a imigrantes brasileiros e um grupo focal.</p>
+  <blockquote>«Logo, a utilização de todas as variedades da língua portuguesa deve ser valorizada e naturalizada»<cite>Ribeiro et al., 2021, p. 1073</cite></blockquote>
+  <h3>Apreciação crítica</h3>
+  <p>O artigo usa testemunhos reais, que mostram como a discriminação surge no dia a dia, no emprego e na escola, e relaciona a língua com a identidade e o poder. Como limitação, a amostra não é representativa e o estudo foi feito numa só região, por isso os resultados não podem ser generalizados.</p>
+</article>
+<article id="quadro">
+  <h3 class="t">Quadro comparativo</h3>
+  <p class="sub">A mesma ideia, três variedades do português.</p>
+  <table class="comp">
+    <thead><tr><th>Ideia</th><th>Portugal</th><th>Brasil</th><th>Angola</th></tr></thead>
+    <tr><td>Transporte coletivo</td><td>autocarro</td><td>ônibus</td><td>machimbombo / candongueiro</td></tr>
+    <tr><td>Primeira refeição</td><td>pequeno-almoço</td><td>café da manhã</td><td>mata-bicho</td></tr>
+    <tr><td>Tratamento informal</td><td>tu</td><td>você</td><td>tu / você</td></tr>
+    <tr><td>Frigorífico</td><td>frigorífico</td><td>geladeira</td><td>geleira</td></tr>
+  </table>
+  <p class="fonte">Exemplos gerais, que podem variar de região para região.</p>
+</article>
+<article id="testa">
+  <h3 class="t">Testa-te: é preconceito linguístico?</h3>
+  <p class="sub">Lê cada situação e escolhe a tua resposta.</p>
+  <div class="quiz" id="quiz"></div>
+  <p class="pontos" id="pontos" aria-live="polite"></p>
+</article>
+</section>
+
+<section id="mapa">
+  <h2>Mapa da Lusofonia</h2>
+  <p class="sub">Os países onde o português é língua oficial. Escolhe um continente.</p>
+  <div class="filtros" id="filtros">
+    <button type="button" class="on" data-c="todos">Todos</button>
+    <button type="button" data-c="Europa">Europa</button>
+    <button type="button" data-c="América">América</button>
+    <button type="button" data-c="África">África</button>
+    <button type="button" data-c="Ásia">Ásia</button>
+  </div>
+  <div class="paises" id="paises">
+    <div class="pais" data-c="Europa"><b>Portugal</b><small>Europa</small><p>Também se fala mirandês, língua oficial regional.</p></div>
+    <div class="pais" data-c="América"><b>Brasil</b><small>América</small><p>O país com mais falantes de português. Há também muitas línguas indígenas.</p></div>
+    <div class="pais" data-c="África"><b>Angola</b><small>África</small><p>Convive com línguas como o umbundu e o kimbundu.</p></div>
+    <div class="pais" data-c="África"><b>Moçambique</b><small>África</small><p>Convive com línguas como o emakhuwa e o changana.</p></div>
+    <div class="pais" data-c="África"><b>Cabo Verde</b><small>África</small><p>No dia a dia fala-se muito o crioulo cabo-verdiano.</p></div>
+    <div class="pais" data-c="África"><b>Guiné-Bissau</b><small>África</small><p>O crioulo guineense é a língua mais usada no dia a dia.</p></div>
+    <div class="pais" data-c="África"><b>São Tomé e Príncipe</b><small>África</small><p>Convive com crioulos como o forro.</p></div>
+    <div class="pais" data-c="África"><b>Guiné Equatorial</b><small>África</small><p>O português é oficial a par do espanhol e do francês.</p></div>
+    <div class="pais" data-c="Ásia"><b>Timor-Leste</b><small>Ásia</small><p>O português é oficial a par do tétum.</p></div>
+  </div>
+  <p class="fonte">Macau também tem o português como língua oficial, a par do chinês.</p>
+</section>
+
+<section id="bibliografia">
+  <h2>Bibliografia</h2>
+  <p class="sub">Fontes consultadas, em normas APA (7.ª edição).</p>
+  <ul class="bib"><li>Alves, A. T., &amp; Pereira, J. C. (2025). A aceitação de variedades não europeias no ensino do Português: Realidade e perceções em cinco escolas de São Miguel. <i>Revista da Associação Portuguesa de Linguística</i>, (12), 1–15.</li><li>Baccega, M. A. (1998). O estereótipo e as diversidades. <i>Comunicação &amp; Educação</i>, (13), 7–14.</li><li>Brandão, S. F., &amp; Vieira, S. R. (2021). For the description and analysis of Portuguese varieties: The challenge of the constitution of data base. <i>Cadernos de Linguística, 2</i>(4), e537.</li><li>Correia, M. (2023, 17 de janeiro). <i>Variantes ou variedades de português?</i> Ciberdúvidas da Língua Portuguesa.</li><li>Craft, J. T., Wright, K. E., Weissler, R. E., &amp; Queen, R. M. (2020). Language and discrimination: Generating meaning, perceiving identities, and discriminating outcomes. <i>Annual Review of Linguistics, 6</i>, 389–407.</li><li>Cuche, D. (1999). <i>A noção de cultura nas ciências sociais</i> (M. S. Pereira, Trad.). Fim de Século. (Obra original publicada em 1996)</li><li>Hall, S., &amp; du Gay, P. (Eds.). (1996). <i>Questions of cultural identity</i>. SAGE Publications.</li><li>Lazcano, C. (2024). Falas com sotaque, falas migrantes: A língua como espaço da colonialidade. <i>REMHU: Revista Interdisciplinar da Mobilidade Humana, 32</i>, e321959.</li><li>Lyons, J. (1981). <i>Language and linguistics: An introduction</i>. Cambridge University Press.</li><li>Marques, T. M., &amp; Baronas, J. E. de A. (2015). Pedagogia da variação linguística. <i>Signum: Estudos da Linguagem, 18</i>(1), 283–308.</li><li>O’Neill, P., &amp; Massini-Cagliari, G. (2021). A discriminação e preconceito linguísticos no português brasileiro e outras línguas. <i>Revista Diálogos, 9</i>(3).</li><li>Ondjaki. (2007). <i>Os da minha rua</i>. Editorial Caminho.</li><li>Ribeiro, J. C., Anjos Neto, J. D. dos, &amp; Silva, L. A. da C. (2021). A educação no encontro das diferenças: Os brasileiros em Portugal. <i>Revista Interinstitucional Artes de Educar, 7</i>(2), 1062–1078.</li><li>Saussure, F. de. (2012). <i>Curso de linguística geral</i> (A. Chelini, J. P. Paes, &amp; I. Blikstein, Trads.). Cultrix. (Obra original publicada em 1916)</li><li>UNESCO. (2001). <i>UNESCO Universal Declaration on Cultural Diversity</i>.</li><li>UNESCO. (2006). <i>UNESCO guidelines on intercultural education</i>.</li><li>Valadares, F. B., &amp; dos Santos, M. F. (2019). Assédio linguístico: Uma discussão no âmbito pedagógico-institucional. <i>Verbum, 8</i>(3), 185–197.</li></ul>
+</section>
+</main>
+
+<a class="subir" href="#topo" aria-label="Voltar ao topo">↑</a>
+<footer>Portal da Lusofonia · Catarina Dias e Maísa Gomes · Língua Portuguesa, Cultura e Identidade · IPLUSO</footer>
+<script>
+{
+/* 1. Glossário: procurar termos e abrir/fechar todos */
+const procura=document.getElementById('procura');
+const verbetes=document.querySelectorAll('.gloss details');
+const semRes=document.getElementById('semResultados');
+procura.addEventListener('input',()=>{
+  const termo=procura.value.trim().toLowerCase();
+  let encontrados=0;
+  verbetes.forEach(v=>{
+    const corresponde=v.textContent.toLowerCase().includes(termo);
+    v.hidden=!corresponde;
+    if(corresponde) encontrados++;
+    v.open=termo!=='' && corresponde;
+  });
+  semRes.hidden=encontrados>0;
+});
+const botaoTodos=document.getElementById('abrirTodos');
+botaoTodos.addEventListener('click',()=>{
+  const abrir=botaoTodos.textContent==='Abrir todos';
+  verbetes.forEach(v=>v.open=abrir);
+  botaoTodos.textContent=abrir?'Fechar todos':'Abrir todos';
+});
+
+/* 2. Quiz: situações para pensar sobre preconceito linguístico */
+const perguntas=[
+  {s:'Um colega ri-se de um aluno porque ele diz «geladeira» em vez de «frigorífico».',r:true,e:'Sim. «Geladeira» é do português do Brasil: é uma variedade legítima, não um erro.'},
+  {s:'A professora explica que no Brasil se diz «ônibus» e em Portugal «autocarro».',r:false,e:'Não. Mostrar as diferenças entre variedades é valorizar a diversidade.'},
+  {s:'Alguém diz a um colega que tem de «falar normalmente» por causa do sotaque.',r:true,e:'Sim. Foi o que o João Rodrigues contou na entrevista: mesmo a brincar, magoa.'},
+  {s:'Pensar que uma pessoa do Norte é rude só pela forma como fala.',r:true,e:'Sim. É um estereótipo que leva a um julgamento sobre a forma de falar.'}
+];
+const quiz=document.getElementById('quiz');
+const pontos=document.getElementById('pontos');
+let respondidas=0,certas=0;
+perguntas.forEach((p,i)=>{
+  const caixa=document.createElement('div');
+  caixa.className='pergunta';
+  caixa.innerHTML='<p>'+(i+1)+'. '+p.s+'</p><div class="ops"><button type="button" data-v="1">É preconceito</button><button type="button" data-v="0">Não é</button></div>';
+  caixa.querySelectorAll('button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const acertou=(b.dataset.v==='1')===p.r;
+      b.classList.add(acertou?'certo':'errado');
+      caixa.querySelectorAll('button').forEach(x=>x.disabled=true);
+      const ex=document.createElement('p');
+      ex.className='expl';
+      ex.textContent=p.e;
+      caixa.appendChild(ex);
+      respondidas++; if(acertou) certas++;
+      if(respondidas===perguntas.length) pontos.textContent='Acertaste '+certas+' em '+perguntas.length+'!';
+    });
+  });
+  quiz.appendChild(caixa);
+});
+
+/* 3. Mapa da Lusofonia: mostrar só os países do continente escolhido */
+const filtros=document.querySelectorAll('#filtros button');
+const paises=document.querySelectorAll('.pais');
+filtros.forEach(botao=>{
+  botao.addEventListener('click',()=>{
+    filtros.forEach(f=>f.classList.remove('on'));
+    botao.classList.add('on');
+    paises.forEach(p=>{
+      p.hidden=botao.dataset.c!=='todos' && p.dataset.c!==botao.dataset.c;
+    });
+  });
+});
+}
+</script>
+</body>
+</html>
